@@ -23,12 +23,12 @@
 <article>
   <span class="badge">简记 · Jianji</span>
   <h1>隐私政策</h1>
-  <p class="muted">生效日期：2026 年 10 月 25 日 · 最后更新：2026 年 10 月 25 日</p>
+  <p class="muted">生效日期：2026 年 10 月 25 日 · 最后更新：2026 年 12 月 19 日</p>
 
   <p>“简记”（Jianji）是一款本机优先的 iOS 备忘录应用。我们重视你的隐私。本政策说明应用会处理哪些数据、数据存放在哪里，以及你可以如何控制这些数据。</p>
 
   <h2>1. 账号与默认本机存储</h2>
-  <p>简记无需注册账号。备忘录、照片、文件夹、标签、标注及相关设置默认保存在你的设备本地。应用没有由开发者运营的笔记内容服务器，也不包含广告、跨应用跟踪或行为分析 SDK。</p>
+  <p>简记无需注册账号。备忘录、照片、文件夹、标签、标注及相关设置默认保存在你的设备本地。iCloud 同步是可选功能，默认关闭，详见第 4 节。应用没有由开发者运营的笔记内容服务器，也不包含广告、跨应用跟踪或行为分析 SDK。</p>
 
   <h2>2. 照片、相机、导出与系统分享</h2>
   <p>只有在你主动使用相关功能时，应用才会请求访问相册、相机或系统分享能力。你选择的照片可作为笔记内容、背景或文件夹封面，并保存在本机，也可包含在你主动导出的备份中。通过系统分享功能发送的内容由你自行选择接收方。</p>
@@ -37,9 +37,11 @@
   <p>当你为备忘录或文件夹启用密码保护时，正文、照片、标签与标注等受保护内容会使用密码派生密钥加密。为了在锁定列表中识别内容，标题以及部分索引信息（例如文件夹名称、封面、时间和标识符）可能以明文形式保存在本机，并包含在备份中。</p>
   <p>密码本身不会作为可恢复的明文密码保存，开发者也无法替你找回密码。请妥善保存密码和备份。</p>
 
-  <h2>4. 跨设备迁移与备份</h2>
-  <p>首版不提供 iCloud 云同步。笔记、照片、文件夹、标注和排序信息保存在当前设备本机，不会上传至 CloudKit 或开发者运营的笔记服务器。</p>
-  <p>更换设备时，你可以在旧设备导出备份，再在新设备恢复。备份可能包含普通笔记明文、加密备忘录密文和锁定列表使用的明文标题索引；加密密码及模型密钥不包含在备份中。请妥善保存备份文件。应用内删除不会自动删除你导出的备份。</p>
+  <h2>4. iCloud 同步、跨设备迁移与备份</h2>
+  <p>iCloud 同步默认关闭，由你在“浏览 → 设置 → iCloud 同步”中主动开启。开启后，应用会使用 Apple CloudKit 私有数据库，在登录同一 Apple 账户且启用同步的设备之间同步备忘录、文件夹、照片、标签、标注、置顶、最近删除、文件夹排序，以及受保护内容所需的同步校验数据。应用没有由开发者运营的笔记内容服务器。</p>
+  <p>开启 iCloud 同步不会改变加密边界：受保护备忘录的标题会同步，用于在锁定列表中显示索引；正文、照片、标签和标注仍加密后同步。Face ID / 触控 ID 使用的本机密钥，以及主题、字体、布局和模型服务配置或密钥不会同步。</p>
+  <p>关闭同步后，本机与 iCloud 中已有内容都会保留，新的修改不再同步；再次开启时会重新合并。iCloud 同步不是备份，重要记录仍应继续导出备份。</p>
+  <p>更换设备时，你可以登录同一 Apple 账户并在新设备开启 iCloud 同步，或从旧设备导出备份并在新设备恢复。备份可能包含普通笔记明文、加密备忘录密文和锁定列表使用的明文标题索引；加密密码及模型密钥不包含在备份中。请妥善保存备份文件。应用内删除不会自动删除你导出的备份。</p>
 
   <h2>5. 可选的 AI / 模型服务</h2>
   <p>模型功能默认关闭。你可以自行填写兼容模型服务的地址、模型名称和密钥。连接测试只发送固定测试消息。</p>
@@ -50,13 +52,14 @@
   <p>在 iOS 上，模型密钥存放于系统钥匙串，不包含在应用数据备份中。应用不会把模型密钥放入请求 URL。</p>
 
   <h2>7. 删除与保留</h2>
-  <p>移入“最近删除”的备忘录或文件夹默认保留 30 天，之后由应用清理。删除的内容只会从本机应用数据中清理。你自行导出的备份文件不会因为应用内删除操作而自动删除。</p>
+  <p>移入“最近删除”的备忘录或文件夹默认保留 30 天，之后由应用清理。未开启 iCloud 同步时，删除只作用于本机应用数据；开启同步时，删除与恢复状态会同步到其他同步设备。关闭同步不会删除 iCloud 中已有内容。你自行导出的备份文件不会因为应用内删除操作而自动删除。</p>
 
   <h2>8. 我们不会做的事情</h2>
   <ul>
     <li>不出售你的个人数据或笔记内容。</li>
     <li>不使用广告 SDK。</li>
     <li>不进行跨 App、跨网站跟踪。</li>
+    <li>不在你未主动开启 iCloud 同步时把笔记上传至 CloudKit。</li>
     <li>不在未经你操作和确认的情况下把笔记内容发送给第三方模型服务。</li>
   </ul>
 
@@ -71,15 +74,18 @@
   <div class="divider"></div>
 
   <h1 lang="en">Privacy Policy</h1>
-  <p class="muted" lang="en">Effective: October 25, 2026 · Last updated: October 25, 2026</p>
+  <p class="muted" lang="en">Effective: October 25, 2026 · Last updated: December 19, 2026</p>
   <div lang="en">
-    <p>Jianji (简记) is a local-first notes app for iOS. No account is required. Notes and related data are stored on your device by default. The app contains no advertising SDK, cross-app tracking, or behavioral analytics SDK.</p>
-    <h2>On-device Storage and Backup Migration</h2>
-    <p>The first release does not provide iCloud sync. Notes, photos, folders, annotations and ordering data are stored on the current device and are not uploaded to CloudKit or a developer-operated notes server. To move to a new device, export a backup from the old device and restore it on the new one. Backups may contain regular-note text and plain-text title/index information for locked lists; passwords and model API keys are not included.</p>
+    <p>Jianji (简记) is a local-first notes app for iOS. No account is required. Notes and related data are stored on your device by default. Optional iCloud sync is off by default; see the section below. The app contains no advertising SDK, cross-app tracking, or behavioral analytics SDK.</p>
+    <h2>On-device Storage, Optional iCloud Sync and Backup Migration</h2>
+    <p>Your notes and related data are stored on your device by default. Optional iCloud sync is off by default and can be enabled by you in Settings. When enabled, the app uses Apple's CloudKit private database to sync notes, folders, photos, tags, annotations, pinned items, Recently Deleted items, folder ordering, and the synchronization data needed for protected content across devices signed in to the same Apple account and with sync enabled. The app does not use a developer-operated notes server.</p>
+    <p>Enabling iCloud sync does not change encryption boundaries: titles of protected notes are synced for locked-list indexing, while bodies, photos, tags and annotations are synced encrypted. Face ID / Touch ID local keys, themes, fonts, layouts and model-service configuration or keys are not synced.</p>
+    <p>Turning sync off keeps existing content on both your device and iCloud; new edits stop syncing and are merged again when sync is re-enabled. iCloud sync is not a backup; you should continue exporting backups of important records.</p>
+    <p>To move to a new device, either sign in to the same Apple account and enable iCloud sync, or export a backup from the old device and restore it on the new one. Backups may contain regular-note text and plain-text title/index information for locked lists; passwords and model API keys are not included.</p>
     <h2>Optional AI / Model Services</h2>
     <p>AI features are off by default. If you configure a compatible third-party model endpoint and explicitly confirm a request, selected regular-note titles, text and included annotations may be sent to that provider. Encrypted notes, Recently Deleted items and photos are not included in model requests. The provider's own privacy policy governs data it receives.</p>
     <h2>Security and Retention</h2>
-    <p>Protected note contents use a password-derived encryption key. Certain title and index metadata may remain visible for locked-list functionality. Items moved to Recently Deleted are retained for 30 days by default. User-exported backups are not automatically deleted when content is removed from the app.</p>
+    <p>Protected note contents use a password-derived encryption key. Certain title and index metadata may remain visible for locked-list functionality. Items moved to Recently Deleted are retained for 30 days by default. When iCloud sync is enabled, deletion and restore states sync across devices; when it is off, deletion affects only on-device app data. Existing iCloud content is not deleted when sync is turned off. User-exported backups are not automatically deleted when content is removed from the app.</p>
     <h2>Contact</h2>
     <p>For privacy or support questions, contact the developer at <a href="mailto:253836298@qq.com">253836298@qq.com</a>. You may also use the public repository Issues page: <a href="https://github.com/gitfengxx/suiji-privacy/issues">https://github.com/gitfengxx/suiji-privacy/issues</a>.</p>
   </div>
